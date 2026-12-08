@@ -15,8 +15,18 @@ A 4-track loop MIDI sequencer with five sequencer types and a drum unit for the 
 
 Plus **RYT**, a fifth unit on the TRACK T/R key: a drum generator with 9 styles on a 3×3 map, 5 lanes, density, chaos and open hi-hat.
 
+## Also
+- 17 scales, chord progressions, probability, density, slide, tie, accent, clock divider and shuffle
+- 64 patterns in memory, switching while playing, song mode with 99 rows, 3 banks per floppy
+- MIDI channel and output per track, program change for tracks and drums, software MIDI THRU
+- **Two machines together:** slave to MIDI clock on MIDI IN (SETUP page 5, `CLK EXT`) and MERGE of everything arriving at MIDI IN
+- Panic: STOP while stopped sends All Notes Off on all 16 channels
+
+## First steps
+On first power-on all four tracks are USR and empty, so PLAY plays nothing yet. On the track screen press ← to reach the type field (top left), turn the dial to e.g. EUC and press REC to generate a melody. Drums start muted: hold TRACK T/R. The full manual with an interactive panel and all screens is on the [website](https://bretikov.github.io/QUALEA-500/).
+
 ## Requirements
-- Roland MC-500 MkII, MC-500B (MkI with the OM-500 board) or MC-50 mkI / mkII – one disk for all (version 3.5 so far tested on the MC-500 MkII only)
+- Roland MC-500 MkI or MkII, MC-500B (MkI with the OM-500 board) or MC-50 mkI / mkII – one disk for all, tested on all five
 - 3.5" 2DD (720 KB) floppy disk – 2HD does not work
 - a floppy drive to write the image
 
@@ -44,7 +54,7 @@ sudo dd if=QUALEA-500.dsk of=/dev/sdX bs=9216
 Do **not** write sector by sector (`bs=512`, often with `conv=noerror,sync`): with USB floppy drives this produces disks the MC-500 reads with CRC errors – even Roland's own system disk then fails to boot. `conv=noerror,sync` also hides write errors.
 
 ## Thanks
-Thanks to the beta testers **Sunshine**, **Tim** and **John** for testing QUALEA-500 on their machines ❤️
+Thanks to the beta testers **Sunshine** (MC-500B, MC-50 mkII), **Tim** (MC-50 mkI) and **John** (MC-500 MkI) for testing QUALEA-500 on their machines ❤️
 
 ## Terms of use
 QUALEA-500 is free for personal use. Redistributing the disk image (modified or not) and selling it are not allowed – please link to this page instead. All rights reserved.
